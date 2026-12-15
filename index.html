@@ -141,6 +141,20 @@
     .points.two { display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(18px,2.5vw,40px); margin-top:10px; }
     .prompt-box .source { color:#d5cfdf; }
 
+    /* First channel */
+    .channel-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-top:clamp(12px,1.6vw,24px); padding:10px 14px; border-radius:10px; background:var(--lav); font-size:clamp(14px,1.08vw,18px); line-height:1.4; }
+    .channel-head strong { font-size:1.08em; }
+    .member-table { margin-top:clamp(8px,1vw,14px); }
+    .member-table td,.member-table th { font-size:clamp(14px,1.05vw,18px); padding-block:8px; }
+    .member-table .never { color:var(--coral-d); }
+    .first-msg { margin-top:clamp(10px,1.2vw,18px); font-size:clamp(15px,1.15vw,19px); line-height:1.4; }
+    .brief { margin:0; white-space:pre-wrap; font:500 clamp(12.5px,.95vw,15.5px)/1.45 var(--body); color:#fbf8f1; }
+    .brief b { color:#c2b3ff; }
+    .fields { list-style:none; padding:0; margin-top:clamp(12px,1.5vw,22px); counter-reset:field; }
+    .fields li { counter-increment:field; display:grid; grid-template-columns:1.9em 1fr; gap:8px; padding:7px 0; border-top:1px solid var(--line); font-size:clamp(14px,1.1vw,19px); line-height:1.35; }
+    .fields li::before { content:counter(field); display:grid; place-items:center; width:1.55em; height:1.55em; border-radius:50%; background:var(--lav-d); color:#fff; font-weight:700; font-size:.8em; }
+    .fields strong { margin-right:4px; }
+
     /* Tables */
     table { width:100%; border-collapse:collapse; font-size:clamp(15px,1.15vw,20px); font-variant-numeric:tabular-nums; }
     caption { text-align:left; font-weight:700; margin-bottom:8px; font-size:clamp(14px,1.05vw,17px); color:var(--muted); }
@@ -323,12 +337,12 @@
     <section class="page night cover" data-chapter="Welcome" aria-roledescription="slide" aria-labelledby="s-cover">
       <div class="content split">
         <div>
-          <p class="kicker">About 25 minutes with Q&amp;A · No AI background needed</p>
+          <p class="kicker">About 25 minutes, plus Q&amp;A · No AI background needed</p>
           <h1 id="s-cover">OpenBot 101: <span class="tone">AI teammates that keep their work</span></h1>
           <ol class="agenda" aria-label="Agenda">
             <li><b aria-hidden="true">1</b>What OpenBot is</li>
             <li><b aria-hidden="true">2</b>How agents learn, team up and repeat work</li>
-            <li><b aria-hidden="true">3</b>Team patterns: Dr. Eggbot and a lead agent</li>
+            <li><b aria-hidden="true">3</b>Team patterns and your first channel</li>
             <li><b aria-hidden="true">4</b>Safety and data</li>
             <li><b aria-hidden="true">5</b>Live demo, cost and your first week</li>
           </ol>
@@ -535,6 +549,61 @@
       </div>
     </section>
 
+    <section class="page" data-chapter="Part 3 · Team patterns" aria-roledescription="slide" aria-labelledby="s-first-channel">
+      <div class="content">
+        <p class="kicker">Part 3 · Team patterns</p>
+        <h2 id="s-first-channel">A first channel: <span class="tone">four agents, one clear job each.</span></h2>
+        <p class="channel-head"><span class="example">Example</span><strong>Channel “pr-room”</strong><span>Instructions: every fix needs a review and a QA pass before it comes to me. I approve every merge.</span></p>
+        <div class="table-wrap">
+          <table class="member-table">
+            <thead><tr><th scope="col">Agent and title</th><th scope="col">One job</th><th scope="col">Never</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="mode-pill" style="background:var(--lav);color:var(--lav-d)">Chief</span> Chief of staff, <b>lead</b></th><td>Splits each request, assigns members, combines results, reports to me</td><td class="never">Merges or decides scope alone</td></tr>
+              <tr><th scope="row"><span class="mode-pill m2">Bug Fixer</span> Maker</th><td>Finds the cause and makes the smallest fix on a branch</td><td class="never">Pushes to main</td></tr>
+              <tr><th scope="row"><span class="mode-pill m1">Change Reviewer</span> Checker</th><td>Lists bugs in the change, each with the smallest fix</td><td class="never">Edits the code it reviews</td></tr>
+              <tr><th scope="row"><span class="mode-pill m1">QA Tester</span> Checker</th><td>Checks the fix on staging against the acceptance list</td><td class="never">Tests on production</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="first-msg"><b>First message in the channel:</b> “Fix the login timeout in issue #123 and bring me a pull request that is ready to merge.”</p>
+        <p class="source">Agent roles adapted from <a href="https://openbot.run/marketplace" target="_blank" rel="noopener noreferrer">Marketplace listings</a> · Channel setup: <a href="https://openbot.run/guides/openbot-101" target="_blank" rel="noopener noreferrer">OpenBot 101 guide, “Channels”</a></p>
+      </div>
+    </section>
+
+    <section class="page" data-chapter="Part 3 · Team patterns" aria-roledescription="slide" aria-labelledby="s-brief">
+      <div class="content split wide-right">
+        <div>
+          <p class="kicker">Part 3 · Team patterns</p>
+          <h2 id="s-brief">Tell Dr.&nbsp;Eggbot six things, <span class="tone">get the whole channel.</span></h2>
+          <ol class="fields">
+            <li><span><strong>Goal:</strong> What the channel delivers, and what “done” means</span></li>
+            <li><span><strong>Members:</strong> One job each, with a clear title and description</span></li>
+            <li><span><strong>Lead:</strong> Who splits the work and reports back</span></li>
+            <li><span><strong>Never:</strong> What each agent must not do</span></li>
+            <li><span><strong>Your approvals:</strong> What waits for your yes, such as a merge</span></li>
+            <li><span><strong>Tools and access:</strong> Repo, tracker and permission mode</span></li>
+          </ol>
+          <p class="source">Dr. Eggbot designs and creates the agents. An agent can create a channel with its name, instructions, members and lead when you ask in its own chat. <a href="https://openbot.run/changelog" target="_blank" rel="noopener noreferrer">Changelog 0.61.0, 4 Nov 2026</a></p>
+        </div>
+        <div class="prompt-box">
+          <p class="label"><span class="example">Example</span>Paste into Dr. Eggbot’s chat. Replace the &lt;placeholders&gt;.</p>
+<pre class="brief" id="brief-prompt">Help me set up my first OpenBot channel.
+<b>Goal:</b> turn a bug report into a pull request that is ready to merge in &lt;repo&gt;. Done means the fix, the review and the QA check all passed.
+<b>Members</b>, one job each, with a clear title and description:
+- Chief, Chief of staff and channel lead: splits each request, assigns members, combines results and reports to me.
+- Bug Fixer: finds the cause and makes the smallest fix on a branch.
+- Change Reviewer: lists bugs in each change, each with the smallest fix.
+- QA Tester: checks the fix on &lt;staging URL&gt; against the acceptance list.
+<b>Never:</b> no agent merges, pushes to main or touches production. Reviewer and tester do not edit code.
+<b>Ask me first:</b> before any merge, and before any message to people.
+<b>Tools:</b> GitHub repo &lt;repo&gt;, issues in &lt;tracker&gt;. Use Ask first permissions.
+Ask me about anything missing. Then create the four agents and a channel named “pr-room” with Chief as the lead.</pre>
+          <button type="button" class="copy" data-copy="brief-prompt" data-done="Brief copied">Copy brief</button>
+          <p class="copy-hint" role="status"></p>
+        </div>
+      </div>
+    </section>
+
     <section class="page" data-chapter="Part 4 · Safety and data" aria-roledescription="slide" aria-labelledby="s-permissions">
       <div class="content split wide-left">
         <div>
@@ -717,7 +786,7 @@
     </div>
   </section>
   <nav class="nav only-js" aria-label="Slide navigation">
-    <div class="position"><span id="count">Slide 1 of 16</span><span class="progress" aria-hidden="true"><i></i></span></div>
+    <div class="position"><span id="count">Slide 1 of 18</span><span class="progress" aria-hidden="true"><i></i></span></div>
     <div class="buttons">
       <button type="button" id="back" aria-controls="deck" aria-keyshortcuts="ArrowLeft" disabled><span aria-hidden="true">←</span> Back</button>
       <button type="button" id="next" class="next" aria-controls="deck" aria-keyshortcuts="ArrowRight">Next <span aria-hidden="true">→</span></button>
@@ -732,7 +801,7 @@
      data-seconds is the planned time on each slide. The audience window deletes both templates. -->
 <template id="talk-notes">
   <div data-for="s-cover" data-seconds="45">
-    <p class="say"><strong>Say</strong> “Hi everyone. This is a short introduction to OpenBot, about 25 minutes with questions. You don’t need any AI background.”</p>
+    <p class="say"><strong>Say</strong> “Hi everyone. This is a short introduction to OpenBot, about 25 minutes, plus questions. You don’t need any AI background.”</p>
     <p class="say"><strong>Say</strong> “The one line to remember is on the picture: models come and go, your team stays. OpenBot keeps AI agents as teammates, even when the AI model behind them changes.”</p>
     <p class="do"><strong>Do</strong> Point to the agenda. “Five parts: what it is, how agents work and team up, team patterns that save time, safety and data, then a live demo, cost and a plan for your first week.”</p>
   </div>
@@ -742,7 +811,7 @@
     <p class="say"><strong>Say</strong> “The quote at the bottom is the test: if the work looks like a project, not one conversation, OpenBot starts to help.”</p>
     <p class="ask"><strong>If asked</strong> “Is this just ChatGPT with folders?” Answer: “It uses the same kinds of models. The difference is what the agent keeps between tasks and how agents work together.”</p>
   </div>
-  <div data-for="s-what" data-seconds="90">
+  <div data-for="s-what" data-seconds="75">
     <p class="say"><strong>Say</strong> “Think of OpenBot as the office, and the AI model as the brain you plug in.”</p>
     <p class="do"><strong>Do</strong> Point left to right along the diagram.</p>
     <p class="say"><strong>Say</strong> “You chat and approve things from the desktop app, or from the phone app, which connects back to your computer. OpenBot runs the agents on your computer. Each agent uses an AI provider: Codex, Claude Code, Gemini, Grok, and others, or a local model with Ollama or LM Studio.”</p>
@@ -795,7 +864,21 @@
     <p class="say"><strong>Say</strong> “One small habit makes this work: give every agent a clear title and description. Agents read them to decide who takes a task.”</p>
     <p class="ask"><strong>If asked</strong> “Is the Marketplace Chief of Staff the same as the lead?” Answer: “Not quite. The Marketplace Chief of Staff writes a morning brief and tracks promises from meetings. Any coordinator agent can be the channel lead.”</p>
   </div>
-  <div data-for="s-permissions" data-seconds="105">
+  <div data-for="s-first-channel" data-seconds="90">
+    <p class="say"><strong>Say</strong> “So what does a first channel look like? Here is an example for us: a channel called pr-room, with four agents.”</p>
+    <p class="do"><strong>Do</strong> Go down the table, one row at a time.</p>
+    <p class="say"><strong>Say</strong> “Chief is the lead. It splits each request and reports back. Bug Fixer makes the fix. Change Reviewer and QA Tester check it. Look at the last column: every agent has a clear ‘never’. The checkers never edit code, and nobody merges.”</p>
+    <p class="say"><strong>Say</strong> “The channel instructions set one rule for everyone: a fix needs a review and a QA pass before it comes to me, and I approve every merge. Then you start with one plain message, like the one at the bottom.”</p>
+    <p class="ask"><strong>If asked</strong> “Do we need four agents on day one?” Answer: “No. Start with one maker and one checker. Add the lead when you have more than two members.”</p>
+  </div>
+  <div data-for="s-brief" data-seconds="90">
+    <p class="say"><strong>Say</strong> “How do you build that channel? You tell Dr. Eggbot six things.”</p>
+    <p class="do"><strong>Do</strong> Read the six labels on the left: goal, members, lead, never, your approvals, tools and access.</p>
+    <p class="say"><strong>Say</strong> “On the right is the full brief for the channel we just saw. Replace the parts in angle brackets with our repo, our staging URL and our tracker, then paste it into Dr. Eggbot’s chat.”</p>
+    <p class="say"><strong>Say</strong> “Dr. Eggbot asks about anything missing, then creates the four agents. Agents can also create a channel, with its name, members and lead, when you ask in their own chat. The last line of the brief asks for exactly that.”</p>
+    <p class="ask"><strong>If asked</strong> “Can a routine or another agent create the channel?” Answer: “No. Only your own request can start that, which is a good safety rule.”</p>
+  </div>
+  <div data-for="s-permissions" data-seconds="90">
     <p class="say"><strong>Say</strong> “Now safety. You choose how far each agent can reach, per agent.”</p>
     <p class="say"><strong>Say</strong> “Workspace only: it can change files only in its own folder, the shared folder and folders you allow. Note that it can still read some files and use the network.”</p>
     <p class="say"><strong>Say</strong> “Ask first: you see approval requests before risky steps, for example publishing a site. Full access: no routine approvals, and it can change any file your account can reach.”</p>
@@ -808,7 +891,7 @@
     <p class="say"><strong>Say</strong> “On the right, what leaves: to answer you, the AI provider receives your messages and the context it needs. Plugins send data to their services. And Computer Use with an outside provider sends screen content.”</p>
     <p class="say"><strong>Say</strong> “So our usual rules still apply. Treat the AI provider like any cloud service, and don’t paste what you wouldn’t paste there.”</p>
   </div>
-  <div data-for="s-demo" data-seconds="165">
+  <div data-for="s-demo" data-seconds="150">
     <p class="do"><strong>Do</strong> Switch to OpenBot. Have a short sample document ready, with no client data.</p>
     <p class="say"><strong>Say</strong> “Let’s try it. I create an agent, give it a name, choose a provider and model, and write a one-line role.”</p>
     <p class="do"><strong>Do</strong> Attach the document and paste the prompt from the slide. Use the Copy prompt button in the normal slide view if needed.</p>
@@ -838,7 +921,7 @@
 
 <template id="talk-notes-th">
   <div data-for="s-cover">
-    <p class="say"><strong>พูด</strong> “สวัสดีทุกคน วันนี้เป็น intro เรื่อง OpenBot ประมาณ 25 นาที รวม Q&amp;A ไม่ต้องมีพื้นฐาน AI มาก่อน”</p>
+    <p class="say"><strong>พูด</strong> “สวัสดีทุกคน วันนี้เป็น intro เรื่อง OpenBot ประมาณ 25 นาที ไม่รวม Q&amp;A ไม่ต้องมีพื้นฐาน AI มาก่อน”</p>
     <p class="say"><strong>พูด</strong> “ประโยคเดียวที่อยากให้จำอยู่บนรูปนี้: models come and go, your team stays คือ OpenBot เก็บ AI agent ไว้เป็นเพื่อนร่วมทีม ถึง AI model ข้างหลังจะเปลี่ยนไปก็ตาม”</p>
     <p class="do"><strong>ทำ</strong> ชี้ที่ agenda “มี 5 ส่วน: OpenBot คืออะไร, agent ทำงานและทำงานเป็นทีมยังไง, team patterns ที่ช่วยประหยัดเวลา, safety กับ data แล้วปิดด้วย live demo, ราคา และแผนสัปดาห์แรก”</p>
   </div>
@@ -900,6 +983,20 @@
     <p class="say"><strong>พูด</strong> “pattern ที่สาม: ทุก maker ต้องมี checker คู่กัน ในรูป Bug Fixer ทำ fix, Change Reviewer หา bug ก่อน merge, QA Tester ให้ pass หรือ fail ทั้งสามตัวมีใน Marketplace และการ merge ยังเป็นการตัดสินใจของเรา”</p>
     <p class="say"><strong>พูด</strong> “นิสัยเล็กๆ ที่ทำให้ทั้งหมดนี้ใช้ได้: ตั้ง title กับ description ของทุก agent ให้ชัด เพราะ agent ใช้สองอย่างนี้เลือกว่าใครควรรับงาน”</p>
     <p class="ask"><strong>ถ้ามีคนถาม</strong> “Chief of Staff ใน Marketplace คือ lead ตัวเดียวกันไหม?” ตอบ: “ไม่เชิง Chief of Staff ใน Marketplace ทำ morning brief และตามเรื่องที่คนรับปากไว้ในประชุม ส่วน channel lead จะเป็น agent ที่ทำหน้าที่ coordinate ตัวไหนก็ได้”</p>
+  </div>
+  <div data-for="s-first-channel">
+    <p class="say"><strong>พูด</strong> “แล้ว channel แรกหน้าตาเป็นยังไง? นี่คือตัวอย่างสำหรับทีมเรา: channel ชื่อ pr-room มี agent 4 ตัว”</p>
+    <p class="do"><strong>ทำ</strong> ไล่ตารางทีละแถว</p>
+    <p class="say"><strong>พูด</strong> “Chief เป็น lead แบ่งงานทุก request แล้ว report กลับมา Bug Fixer ทำ fix ส่วน Change Reviewer กับ QA Tester เป็นคน check ดู column สุดท้าย: ทุก agent มี ‘never’ ที่ชัด checker ไม่แก้ code เอง และไม่มีใคร merge”</p>
+    <p class="say"><strong>พูด</strong> “channel instructions ตั้งกฎเดียวให้ทุกตัว: fix ต้องผ่าน review และ QA ก่อนมาถึงเรา และเราเป็นคน approve ทุก merge จากนั้นก็เริ่มด้วย message ธรรมดาข้อความเดียว แบบที่อยู่ด้านล่าง”</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “วันแรกต้องมี 4 agent เลยไหม?” ตอบ: “ไม่ต้อง เริ่มจาก maker หนึ่งตัวกับ checker หนึ่งตัว แล้วค่อยเพิ่ม lead ตอนมีสมาชิกเกินสองตัว”</p>
+  </div>
+  <div data-for="s-brief">
+    <p class="say"><strong>พูด</strong> “แล้วจะสร้าง channel นั้นยังไง? บอก Dr. Eggbot 6 เรื่อง”</p>
+    <p class="do"><strong>ทำ</strong> อ่าน 6 หัวข้อทางซ้าย: goal, members, lead, never, your approvals, tools and access</p>
+    <p class="say"><strong>พูด</strong> “ทางขวาคือ brief เต็มๆ ของ channel ที่เพิ่งดูไป เปลี่ยนส่วนที่อยู่ในวงเล็บแหลมเป็น repo, staging URL และ tracker ของเรา แล้ว paste ลงใน chat ของ Dr. Eggbot”</p>
+    <p class="say"><strong>พูด</strong> “Dr. Eggbot จะถามสิ่งที่ยังขาด แล้วสร้าง agent ทั้ง 4 ตัว agent ยังสร้าง channel พร้อมชื่อ members และ lead ได้ด้วย ถ้าเราสั่งใน chat ของมันเอง บรรทัดสุดท้ายของ brief ก็ขอแบบนั้นพอดี”</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “routine หรือ agent ตัวอื่นสร้าง channel ได้ไหม?” ตอบ: “ไม่ได้ ต้องเป็น request จากเราเองเท่านั้น ซึ่งเป็นกฎ safety ที่ดี”</p>
   </div>
   <div data-for="s-permissions">
     <p class="say"><strong>พูด</strong> “มาเรื่อง safety เราเลือกได้ว่าแต่ละ agent เข้าถึงได้แค่ไหน ตั้งแยกทีละ agent”</p>
