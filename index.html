@@ -141,6 +141,26 @@
     .points.two { display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(18px,2.5vw,40px); margin-top:10px; }
     .prompt-box .source { color:#d5cfdf; }
 
+    /* Builder and checker */
+    .roles { margin-top:clamp(12px,1.5vw,22px); }
+    .roles>div { display:grid; grid-template-columns:6.2em 1fr; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:clamp(15px,1.15vw,20px); line-height:1.35; }
+    .roles dt { font-weight:700; }
+    .bc-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; position:relative; }
+    .bc-flow .node { border-radius:10px; padding:clamp(8px,1vw,14px); border:1px solid var(--line); background:var(--card); }
+    .bc-flow .node small { display:block; font-size:clamp(11px,.8vw,13px); font-weight:700; color:var(--muted); }
+    .bc-flow .node strong { display:block; font-size:clamp(15px,1.2vw,20px); letter-spacing:-.02em; }
+    .bc-flow .node p { font-size:clamp(12px,.9vw,15px); line-height:1.3; margin-top:2px; }
+    .bc-flow .node.lav { background:var(--lav); border-color:#bfb0ef; }
+    .bc-flow .node.sun { background:var(--sun); border-color:#ecd08a; }
+    .bc-flow .node.mint { background:var(--mint); border-color:#a9d3a8; }
+    .bc-flow .node.coral { background:var(--coral); border-color:#efb3a9; }
+    .bc-return { margin-top:8px; padding:8px 12px; border-radius:10px; border:1.5px dashed var(--coral-d); color:var(--coral-d); font-weight:700; font-size:clamp(13px,1vw,17px); }
+    .finding { margin-top:clamp(12px,1.4vw,20px); border-radius:12px; background:var(--night); color:#fbf8f1; padding:clamp(14px,1.6vw,24px); }
+    .finding .label { color:#cfc7dc; font-size:clamp(12px,.9vw,14px); font-weight:700; }
+    .finding p { font-size:clamp(14px,1.1vw,18px); line-height:1.4; margin-top:8px; }
+    .finding .fail { color:#ffb4a8; font-weight:700; }
+    .finding .source { color:#d5cfdf; margin-top:10px; }
+
     /* First channel */
     .channel-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-top:clamp(12px,1.6vw,24px); padding:10px 14px; border-radius:10px; background:var(--lav); font-size:clamp(14px,1.08vw,18px); line-height:1.4; }
     .channel-head strong { font-size:1.08em; }
@@ -300,6 +320,8 @@
       .rows>div { grid-template-columns:1fr; gap:3px; }
       .team { grid-template-columns:1fr; gap:6px; }
       .points.two { grid-template-columns:1fr; }
+      .bc-flow { grid-template-columns:1fr 1fr; }
+      .roles>div { grid-template-columns:1fr; gap:2px; }
       .team .arrow { transform:rotate(90deg); justify-self:center; line-height:1; }
       .source { font-size:12px; }
       .shot.tall { max-width:260px; }
@@ -342,7 +364,7 @@
           <ol class="agenda" aria-label="Agenda">
             <li><b aria-hidden="true">1</b>What OpenBot is</li>
             <li><b aria-hidden="true">2</b>How agents learn, team up and repeat work</li>
-            <li><b aria-hidden="true">3</b>Team patterns and your first channel</li>
+            <li><b aria-hidden="true">3</b>Builder and checker, team patterns, your first channel</li>
             <li><b aria-hidden="true">4</b>Safety and data</li>
             <li><b aria-hidden="true">5</b>Live demo, cost and your first week</li>
           </ol>
@@ -499,6 +521,36 @@
       </div>
     </section>
 
+    <section class="page" data-chapter="Part 3 · Team patterns" aria-roledescription="slide" aria-labelledby="s-builder-checker">
+      <div class="content split">
+        <div>
+          <p class="kicker">Part 3 · Team patterns</p>
+          <h2 id="s-builder-checker">Builder and checker: <span class="tone">never let an agent grade its own work.</span></h2>
+          <p class="lead">When asked to judge their own work, “agents tend to respond by confidently praising the work.”</p>
+          <dl class="roles">
+            <div><dt>Builder</dt><dd>Makes the change. Fixes what fails.</dd></div>
+            <div><dt>Checker</dt><dd>Tests the real result against criteria agreed first. Reports, never fixes.</dd></div>
+            <div><dt>You</dt><dd>Read the proof and decide.</dd></div>
+          </dl>
+        </div>
+        <figure>
+          <div class="bc-flow" role="img" aria-label="Builder and checker loop. First you write the criteria. The builder makes the change. The checker tests the real result. On pass, you decide. On fail, the work goes back to the builder with the evidence.">
+            <div class="node lav"><small>1 · First</small><strong>Criteria</strong><p>What “done” means, written down</p></div>
+            <div class="node sun"><small>2</small><strong>Builder</strong><p>Makes it, says “done”</p></div>
+            <div class="node mint"><small>3</small><strong>Checker</strong><p>Runs it, saves proof</p></div>
+            <div class="node coral"><small>4 · Pass</small><strong>You decide</strong><p>Merge, ship or hold</p></div>
+          </div>
+          <p class="bc-return">✗ Fail: back to the builder with the evidence, then check again</p>
+          <div class="finding">
+            <p class="label">A real checker finding</p>
+            <p><b>Criterion:</b> “Rectangle fill tool allows click-drag to fill a rectangular area with selected tile”</p>
+            <p><span class="fail">FAIL</span> — “Tool only places tiles at drag start/end points instead of filling the region.”</p>
+            <p class="source">The builder agent had written the fill code. A separate checker agent used the app and found it didn’t run. <a href="https://www.anthropic.com/research/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Anthropic, 24 Mar 2026</a></p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
     <section class="page" data-chapter="Part 3 · Team patterns" aria-roledescription="slide" aria-labelledby="s-eggbot">
       <div class="content split">
         <div>
@@ -526,14 +578,14 @@
     <section class="page" data-chapter="Part 3 · Team patterns" aria-roledescription="slide" aria-labelledby="s-lead">
       <div class="content">
         <p class="kicker">Part 3 · Team patterns</p>
-        <h2 id="s-lead">Put a lead in front of the team, <span class="tone">and pair every maker with a checker.</span></h2>
+        <h2 id="s-lead">Put a lead in front of the team, <span class="tone">and pair every builder with a checker.</span></h2>
         <div class="team" role="img" aria-label="Example engineering team. You send a request to a Chief of staff agent, the channel lead. The lead passes it to Bug Fixer, which makes the fix, then Change Reviewer, which finds bugs before merge, then QA Tester, which gives pass or fail. The result comes back to you to approve the merge.">
           <div class="node"><small>You</small><strong>Ask once</strong><p>One request in the channel</p></div>
           <span class="arrow" aria-hidden="true">→</span>
           <div class="node card lav"><small>Lead</small><strong>Chief of staff</strong><p>Routes each part to a member and combines the results</p></div>
           <span class="arrow" aria-hidden="true">→</span>
           <div class="members">
-            <div class="node card sun"><small>Maker</small><strong>Bug Fixer</strong><p>Finds the cause and the smallest fix</p></div>
+            <div class="node card sun"><small>Builder</small><strong>Bug Fixer</strong><p>Finds the cause and the smallest fix</p></div>
             <div class="node card mint"><small>Checker</small><strong>Change Reviewer</strong><p>Finds bugs before merge</p></div>
             <div class="node card mint"><small>Checker</small><strong>QA Tester</strong><p>Pass or fail before it ships</p></div>
           </div>
@@ -559,7 +611,7 @@
             <thead><tr><th scope="col">Agent and title</th><th scope="col">One job</th><th scope="col">Never</th></tr></thead>
             <tbody>
               <tr><th scope="row"><span class="mode-pill" style="background:var(--lav);color:var(--lav-d)">Chief</span> Chief of staff, <b>lead</b></th><td>Splits each request, assigns members, combines results, reports to me</td><td class="never">Merges or decides scope alone</td></tr>
-              <tr><th scope="row"><span class="mode-pill m2">Bug Fixer</span> Maker</th><td>Finds the cause and makes the smallest fix on a branch</td><td class="never">Pushes to main</td></tr>
+              <tr><th scope="row"><span class="mode-pill m2">Bug Fixer</span> Builder</th><td>Finds the cause and makes the smallest fix on a branch</td><td class="never">Pushes to main</td></tr>
               <tr><th scope="row"><span class="mode-pill m1">Change Reviewer</span> Checker</th><td>Lists bugs in the change, each with the smallest fix</td><td class="never">Edits the code it reviews</td></tr>
               <tr><th scope="row"><span class="mode-pill m1">QA Tester</span> Checker</th><td>Checks the fix on staging against the acceptance list</td><td class="never">Tests on production</td></tr>
             </tbody>
@@ -786,7 +838,7 @@ Ask me about anything missing. Then create the four agents and a channel named �
     </div>
   </section>
   <nav class="nav only-js" aria-label="Slide navigation">
-    <div class="position"><span id="count">Slide 1 of 18</span><span class="progress" aria-hidden="true"><i></i></span></div>
+    <div class="position"><span id="count">Slide 1 of 19</span><span class="progress" aria-hidden="true"><i></i></span></div>
     <div class="buttons">
       <button type="button" id="back" aria-controls="deck" aria-keyshortcuts="ArrowLeft" disabled><span aria-hidden="true">←</span> Back</button>
       <button type="button" id="next" class="next" aria-controls="deck" aria-keyshortcuts="ArrowRight">Next <span aria-hidden="true">→</span></button>
@@ -837,7 +889,7 @@ Ask me about anything missing. Then create the four agents and a channel named �
     <p class="do"><strong>Do</strong> Read the rule of thumb at the bottom aloud.</p>
     <p class="ask"><strong>If asked</strong> “Can we write our own skills?” Answer: “Yes. A skill is written instructions. The Marketplace also lists shared skills, plugins and agents.”</p>
   </div>
-  <div data-for="s-channels" data-seconds="90">
+  <div data-for="s-channels" data-seconds="75">
     <p class="say"><strong>Say</strong> “Agents can work together. A channel puts several agents into one conversation.”</p>
     <p class="do"><strong>Do</strong> Point to the screenshot, top to bottom.</p>
     <p class="say"><strong>Say</strong> “Here, the person asks for a release note. Chief assigns it to Launch. Launch asks Research to verify two performance claims. Research confirms them and leaves out one weak claim. Launch posts the finished file.”</p>
@@ -849,18 +901,26 @@ Ask me about anything missing. Then create the four agents and a channel named �
     <p class="say"><strong>Say</strong> “Important for us as engineers: a routine is not a job scheduler. It has no retry policy and no dependency graph. Use it for reading and noticing, and keep deploys in CI. Also, the computer running OpenBot must be on.”</p>
     <p class="do"><strong>Do</strong> Read the example: a weekday list of pull requests that wait for review.</p>
   </div>
+  <div data-for="s-builder-checker" data-seconds="90">
+    <p class="say"><strong>Say</strong> “Before we build a team, one idea matters most: builder and checker. Never let an agent grade its own work.”</p>
+    <p class="say"><strong>Say</strong> “Anthropic tested this. When agents judge their own work, they ‘tend to respond by confidently praising the work’, even when it is mediocre. A separate checker, tuned to be skeptical, works much better.”</p>
+    <p class="do"><strong>Do</strong> Point along the four boxes on the right.</p>
+    <p class="say"><strong>Say</strong> “The loop: first, write down what ‘done’ means. The builder makes it. The checker tests the real result: it runs the tests or uses the app. If it passes, we decide. If it fails, it goes back to the builder with the evidence.”</p>
+    <p class="say"><strong>Say</strong> “Here is a real finding. The builder agent wrote a fill tool, and the code was there. The checker used the app and saw it only filled the two corners. Reading the code alone would have missed it.”</p>
+    <p class="ask"><strong>If asked</strong> “Does the checker have to be an agent?” Answer: “No. It can be a test script, an agent or a person. What matters is that it is not the builder.”</p>
+  </div>
   <div data-for="s-eggbot" data-seconds="90">
-    <p class="say"><strong>Say</strong> “Now some patterns that save time. First: don’t write agents from scratch. The Marketplace has an agent called Dr. Eggbot, and its one job is to design other agents.”</p>
+    <p class="say"><strong>Say</strong> “Next pattern: don’t write agents from scratch. The Marketplace has an agent called Dr. Eggbot, and its one job is to design other agents.”</p>
     <p class="say"><strong>Say</strong> “You tell it a job you want off your plate. It interviews you about the goal and the steps, then it creates the agent and checks it.”</p>
     <p class="do"><strong>Do</strong> Point to the four rules on the left.</p>
     <p class="say"><strong>Say</strong> “Its agents follow four rules: one job, one voice, clear anti-jobs, meaning what the agent must never do, and asking before it sends, spends, merges or publishes. OpenBot’s own Marketplace agents use the same shape.”</p>
     <p class="say"><strong>Say</strong> “On the right is an example request: an agent that reviews our pull requests for bugs. That’s all you need to start.”</p>
     <p class="ask"><strong>If asked</strong> “What are the health checks?” Answer: “Two routines that install paused. One scans agent chats on weekdays for friction. The other audits routines on Mondays for wasted tokens. They stay quiet when there is nothing to propose.”</p>
   </div>
-  <div data-for="s-lead" data-seconds="90">
-    <p class="say"><strong>Say</strong> “Second pattern: put a lead in front of the team. In OpenBot’s own example, the lead is called Chief, with the title Chief of staff. You ask once. The lead picks who should answer, splits the work and combines the results.”</p>
+  <div data-for="s-lead" data-seconds="75">
+    <p class="say"><strong>Say</strong> “Next: put a lead in front of the team. In OpenBot’s own example, the lead is called Chief, with the title Chief of staff. You ask once. The lead picks who should answer, splits the work and combines the results.”</p>
     <p class="do"><strong>Do</strong> Follow the diagram left to right.</p>
-    <p class="say"><strong>Say</strong> “Third pattern: pair every maker with a checker. Here, Bug Fixer makes the fix. Change Reviewer looks for bugs before merge. QA Tester gives a pass or fail. All three are Marketplace agents. And the merge stays our call.”</p>
+    <p class="say"><strong>Say</strong> “And we apply builder and checker from before. Here, Bug Fixer makes the fix. Change Reviewer looks for bugs before merge. QA Tester gives a pass or fail. All three are Marketplace agents. And the merge stays our call.”</p>
     <p class="say"><strong>Say</strong> “One small habit makes this work: give every agent a clear title and description. Agents read them to decide who takes a task.”</p>
     <p class="ask"><strong>If asked</strong> “Is the Marketplace Chief of Staff the same as the lead?” Answer: “Not quite. The Marketplace Chief of Staff writes a morning brief and tracks promises from meetings. Any coordinator agent can be the channel lead.”</p>
   </div>
@@ -869,7 +929,7 @@ Ask me about anything missing. Then create the four agents and a channel named �
     <p class="do"><strong>Do</strong> Go down the table, one row at a time.</p>
     <p class="say"><strong>Say</strong> “Chief is the lead. It splits each request and reports back. Bug Fixer makes the fix. Change Reviewer and QA Tester check it. Look at the last column: every agent has a clear ‘never’. The checkers never edit code, and nobody merges.”</p>
     <p class="say"><strong>Say</strong> “The channel instructions set one rule for everyone: a fix needs a review and a QA pass before it comes to me, and I approve every merge. Then you start with one plain message, like the one at the bottom.”</p>
-    <p class="ask"><strong>If asked</strong> “Do we need four agents on day one?” Answer: “No. Start with one maker and one checker. Add the lead when you have more than two members.”</p>
+    <p class="ask"><strong>If asked</strong> “Do we need four agents on day one?” Answer: “No. Start with one builder and one checker. Add the lead when you have more than two members.”</p>
   </div>
   <div data-for="s-brief" data-seconds="90">
     <p class="say"><strong>Say</strong> “How do you build that channel? You tell Dr. Eggbot six things.”</p>
@@ -885,7 +945,7 @@ Ask me about anything missing. Then create the four agents and a channel named �
     <p class="say"><strong>Say</strong> “One catch: the built-in browser and Computer Use reach beyond the workspace. Computer Use has its own switch. My suggestion: start with Ask first for anything near a real repository.”</p>
     <p class="ask"><strong>If asked</strong> “Is Workspace only a sandbox?” Answer: “Not a full one. The settings show which limits your provider and operating system support.”</p>
   </div>
-  <div data-for="s-data" data-seconds="90">
+  <div data-for="s-data" data-seconds="75">
     <p class="say"><strong>Say</strong> “Local-first is not the same as offline. That line is straight from the guide.”</p>
     <p class="say"><strong>Say</strong> “On the left, what stays on the computer: workspaces, chats and attachments in a local database, plus browser data. Saved logins are handled so the agent gets the login’s name, never the password.”</p>
     <p class="say"><strong>Say</strong> “On the right, what leaves: to answer you, the AI provider receives your messages and the context it needs. Plugins send data to their services. And Computer Use with an outside provider sends screen content.”</p>
@@ -969,8 +1029,16 @@ Ask me about anything missing. Then create the four agents and a channel named �
     <p class="say"><strong>พูด</strong> “สำคัญสำหรับพวกเรา: routine ไม่ใช่ job scheduler ไม่มี retry policy ไม่มี dependency graph ใช้กับงานอ่านและสังเกต ส่วน deploy ให้อยู่ใน CI เหมือนเดิม และคอมที่รัน OpenBot ต้องเปิดอยู่”</p>
     <p class="do"><strong>ทำ</strong> อ่าน example: list pull requests ที่รอ review ทุกวันธรรมดา</p>
   </div>
+  <div data-for="s-builder-checker">
+    <p class="say"><strong>พูด</strong> “ก่อนสร้างทีม มีไอเดียเดียวที่สำคัญที่สุด: builder กับ checker อย่าให้ agent ให้คะแนนงานตัวเอง”</p>
+    <p class="say"><strong>พูด</strong> “Anthropic ทดลองเรื่องนี้แล้ว พอให้ agent ตัดสินงานตัวเอง มันมัก ‘ชมงานตัวเองอย่างมั่นใจ’ ถึงงานจะธรรมดามากก็ตาม การมี checker แยกอีกตัวที่ตั้งให้สงสัยไว้ก่อน ได้ผลดีกว่าเยอะ”</p>
+    <p class="do"><strong>ทำ</strong> ชี้ไล่ 4 กล่องทางขวา</p>
+    <p class="say"><strong>พูด</strong> “loop คือ: ขั้นแรก เขียนไว้ก่อนว่า ‘done’ แปลว่าอะไร builder ทำงาน checker test ของจริง คือรัน tests หรือใช้ app จริง ถ้า pass เราตัดสินใจ ถ้า fail งานกลับไปที่ builder พร้อม evidence”</p>
+    <p class="say"><strong>พูด</strong> “นี่คือ finding จริง builder agent เขียน fill tool และ code ก็มีอยู่จริง แต่ checker ลองใช้ app แล้วเห็นว่ามันเติมแค่สองมุม ถ้าอ่านแค่ code จะพลาดจุดนี้ไป”</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “checker ต้องเป็น agent ไหม?” ตอบ: “ไม่จำเป็น เป็น test script, agent หรือคนก็ได้ ขอแค่ไม่ใช่ตัว builder เอง”</p>
+  </div>
   <div data-for="s-eggbot">
-    <p class="say"><strong>พูด</strong> “ต่อไปเป็น patterns ที่ช่วยประหยัดเวลา ข้อแรก: ไม่ต้องเขียน agent เองตั้งแต่ศูนย์ ใน Marketplace มี agent ชื่อ Dr. Eggbot ที่มีหน้าที่เดียวคือ design agent ตัวอื่น”</p>
+    <p class="say"><strong>พูด</strong> “pattern ถัดไป: ไม่ต้องเขียน agent เองตั้งแต่ศูนย์ ใน Marketplace มี agent ชื่อ Dr. Eggbot ที่มีหน้าที่เดียวคือ design agent ตัวอื่น”</p>
     <p class="say"><strong>พูด</strong> “เราบอกมันว่าอยากโยนงานไหนออกไป มันจะ interview เราเรื่อง goal กับ steps แล้วสร้าง agent ให้พร้อมเช็กผลให้ด้วย”</p>
     <p class="do"><strong>ทำ</strong> ชี้กฎ 4 ข้อทางซ้าย</p>
     <p class="say"><strong>พูด</strong> “agent ที่มันสร้างใช้กฎ 4 ข้อ: one job, one voice, anti-jobs ที่ชัด คือสิ่งที่ agent ห้ามทำ และต้องถามก่อนจะ send, spend, merge หรือ publish ซึ่ง agent ใน Marketplace ของ OpenBot เองก็ใช้รูปแบบเดียวกัน”</p>
@@ -978,9 +1046,9 @@ Ask me about anything missing. Then create the four agents and a channel named �
     <p class="ask"><strong>ถ้ามีคนถาม</strong> “health checks คืออะไร?” ตอบ: “เป็น routine 2 อันที่ติดตั้งแบบ paused อันหนึ่ง scan agent chats ทุกวันธรรมดาเพื่อหาจุดติดขัด อีกอันตรวจ routines ทุกวันจันทร์ว่าเปลือง tokens ไหม ถ้าไม่มีอะไรจะเสนอมันก็เงียบไป”</p>
   </div>
   <div data-for="s-lead">
-    <p class="say"><strong>พูด</strong> “pattern ที่สอง: ให้มี lead อยู่หน้าทีม ในตัวอย่างของ OpenBot เอง lead ชื่อ Chief มี title เป็น Chief of staff เราสั่งครั้งเดียว lead จะเลือกว่าใครควรตอบ แบ่งงาน แล้วรวมผลให้”</p>
+    <p class="say"><strong>พูด</strong> “ต่อไป: ให้มี lead อยู่หน้าทีม ในตัวอย่างของ OpenBot เอง lead ชื่อ Chief มี title เป็น Chief of staff เราสั่งครั้งเดียว lead จะเลือกว่าใครควรตอบ แบ่งงาน แล้วรวมผลให้”</p>
     <p class="do"><strong>ทำ</strong> ไล่ diagram จากซ้ายไปขวา</p>
-    <p class="say"><strong>พูด</strong> “pattern ที่สาม: ทุก maker ต้องมี checker คู่กัน ในรูป Bug Fixer ทำ fix, Change Reviewer หา bug ก่อน merge, QA Tester ให้ pass หรือ fail ทั้งสามตัวมีใน Marketplace และการ merge ยังเป็นการตัดสินใจของเรา”</p>
+    <p class="say"><strong>พูด</strong> “แล้วก็ใช้ builder กับ checker ที่เพิ่งคุยไป ในรูป Bug Fixer ทำ fix, Change Reviewer หา bug ก่อน merge, QA Tester ให้ pass หรือ fail ทั้งสามตัวมีใน Marketplace และการ merge ยังเป็นการตัดสินใจของเรา”</p>
     <p class="say"><strong>พูด</strong> “นิสัยเล็กๆ ที่ทำให้ทั้งหมดนี้ใช้ได้: ตั้ง title กับ description ของทุก agent ให้ชัด เพราะ agent ใช้สองอย่างนี้เลือกว่าใครควรรับงาน”</p>
     <p class="ask"><strong>ถ้ามีคนถาม</strong> “Chief of Staff ใน Marketplace คือ lead ตัวเดียวกันไหม?” ตอบ: “ไม่เชิง Chief of Staff ใน Marketplace ทำ morning brief และตามเรื่องที่คนรับปากไว้ในประชุม ส่วน channel lead จะเป็น agent ที่ทำหน้าที่ coordinate ตัวไหนก็ได้”</p>
   </div>
@@ -989,7 +1057,7 @@ Ask me about anything missing. Then create the four agents and a channel named �
     <p class="do"><strong>ทำ</strong> ไล่ตารางทีละแถว</p>
     <p class="say"><strong>พูด</strong> “Chief เป็น lead แบ่งงานทุก request แล้ว report กลับมา Bug Fixer ทำ fix ส่วน Change Reviewer กับ QA Tester เป็นคน check ดู column สุดท้าย: ทุก agent มี ‘never’ ที่ชัด checker ไม่แก้ code เอง และไม่มีใคร merge”</p>
     <p class="say"><strong>พูด</strong> “channel instructions ตั้งกฎเดียวให้ทุกตัว: fix ต้องผ่าน review และ QA ก่อนมาถึงเรา และเราเป็นคน approve ทุก merge จากนั้นก็เริ่มด้วย message ธรรมดาข้อความเดียว แบบที่อยู่ด้านล่าง”</p>
-    <p class="ask"><strong>ถ้ามีคนถาม</strong> “วันแรกต้องมี 4 agent เลยไหม?” ตอบ: “ไม่ต้อง เริ่มจาก maker หนึ่งตัวกับ checker หนึ่งตัว แล้วค่อยเพิ่ม lead ตอนมีสมาชิกเกินสองตัว”</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “วันแรกต้องมี 4 agent เลยไหม?” ตอบ: “ไม่ต้อง เริ่มจาก builder หนึ่งตัวกับ checker หนึ่งตัว แล้วค่อยเพิ่ม lead ตอนมีสมาชิกเกินสองตัว”</p>
   </div>
   <div data-for="s-brief">
     <p class="say"><strong>พูด</strong> “แล้วจะสร้าง channel นั้นยังไง? บอก Dr. Eggbot 6 เรื่อง”</p>
